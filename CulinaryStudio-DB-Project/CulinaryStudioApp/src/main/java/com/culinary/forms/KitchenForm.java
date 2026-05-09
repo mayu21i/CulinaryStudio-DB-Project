@@ -6,9 +6,7 @@ import java.util.Scanner;
 
 public class KitchenForm {
 
-    private static Scanner sc = new Scanner(System.in);
-
-    public static void menu() {
+    public static void menu(Scanner sc) {
         while (true) {
             System.out.println("\n=== Kitchen Management ===");
             System.out.println("1. Add Kitchen");
@@ -19,20 +17,20 @@ public class KitchenForm {
             System.out.print("Choice: ");
             int choice = Integer.parseInt(sc.nextLine());
             switch (choice) {
-                case 1: addKitchen();             break;
-                case 2: viewKitchens();           break;
-                case 3: updateKitchenCapacity();  break;
-                case 4: deleteKitchen();          break;
+                case 1: addKitchen(sc);            break;
+                case 2: viewKitchens();            break;
+                case 3: updateKitchenCapacity(sc); break;
+                case 4: deleteKitchen(sc);         break;
                 case 0: return;
                 default: System.out.println("Invalid choice.");
             }
         }
     }
 
-    public static void addKitchen() {
-        System.out.print("Enter Name: ");     String name     = sc.nextLine();
-        System.out.print("Enter Type (e.g. Pastry, Savory): "); String type = sc.nextLine();
-        System.out.print("Enter Capacity: "); int capacity    = Integer.parseInt(sc.nextLine());
+    public static void addKitchen(Scanner sc) {
+        System.out.print("Enter Name: ");                       String name     = sc.nextLine();
+        System.out.print("Enter Type (e.g. Pastry, Savory): "); String type     = sc.nextLine();
+        System.out.print("Enter Capacity: ");                   int capacity    = Integer.parseInt(sc.nextLine());
 
         String sql = "INSERT INTO Kitchen (Name, Type, Capacity) VALUES (?, ?, ?)";
         try (Connection conn = DatabaseHelper.getConnection();
@@ -64,7 +62,7 @@ public class KitchenForm {
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
-    public static void updateKitchenCapacity() {
+    public static void updateKitchenCapacity(Scanner sc) {
         System.out.print("Enter Kitchen ID to update: "); int id       = Integer.parseInt(sc.nextLine());
         System.out.print("New Capacity: ");               int capacity = Integer.parseInt(sc.nextLine());
 
@@ -78,7 +76,7 @@ public class KitchenForm {
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
-    public static void deleteKitchen() {
+    public static void deleteKitchen(Scanner sc) {
         System.out.print("Enter Kitchen ID to delete: "); int id = Integer.parseInt(sc.nextLine());
 
         String sql = "DELETE FROM Kitchen WHERE KitchenID = ?";

@@ -6,9 +6,7 @@ import java.util.Scanner;
 
 public class StudentForm {
 
-    private static Scanner sc = new Scanner(System.in);
-
-    public static void menu() {
+    public static void menu(Scanner sc) {
         while (true) {
             System.out.println("\n=== Student Management ===");
             System.out.println("1. Add Student");
@@ -19,17 +17,17 @@ public class StudentForm {
             System.out.print("Choice: ");
             int choice = Integer.parseInt(sc.nextLine());
             switch (choice) {
-                case 1: addStudent();         break;
-                case 2: viewStudents();       break;
-                case 3: updateStudentEmail(); break;
-                case 4: deleteStudent();      break;
+                case 1: addStudent(sc);         break;
+                case 2: viewStudents();         break;
+                case 3: updateStudentEmail(sc); break;
+                case 4: deleteStudent(sc);      break;
                 case 0: return;
                 default: System.out.println("Invalid choice.");
             }
         }
     }
 
-    public static void addStudent() {
+    public static void addStudent(Scanner sc) {
         System.out.print("Enter Name: ");  String name  = sc.nextLine();
         System.out.print("Enter Email: "); String email = sc.nextLine();
         System.out.print("Enter Phone: "); String phone = sc.nextLine();
@@ -64,9 +62,9 @@ public class StudentForm {
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
-    public static void updateStudentEmail() {
-        System.out.print("Enter Student ID to update: "); int id    = Integer.parseInt(sc.nextLine());
-        System.out.print("New Email: ");                   String email = sc.nextLine();
+    public static void updateStudentEmail(Scanner sc) {
+        System.out.print("Enter Student ID to update: "); int id       = Integer.parseInt(sc.nextLine());
+        System.out.print("New Email: ");                  String email = sc.nextLine();
 
         String sql = "UPDATE Student SET Email = ? WHERE StudentID = ?";
         try (Connection conn = DatabaseHelper.getConnection();
@@ -78,7 +76,7 @@ public class StudentForm {
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
-    public static void deleteStudent() {
+    public static void deleteStudent(Scanner sc) {
         System.out.print("Enter Student ID to delete: "); int id = Integer.parseInt(sc.nextLine());
 
         String sql = "DELETE FROM Student WHERE StudentID = ?";

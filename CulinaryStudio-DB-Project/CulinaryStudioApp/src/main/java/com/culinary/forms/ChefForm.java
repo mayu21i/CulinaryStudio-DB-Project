@@ -6,9 +6,7 @@ import java.util.Scanner;
 
 public class ChefForm {
 
-    private static Scanner sc = new Scanner(System.in);
-
-    public static void menu() {
+    public static void menu(Scanner sc) {
         while (true) {
             System.out.println("\n=== Chef Management ===");
             System.out.println("1. Add Chef");
@@ -19,17 +17,17 @@ public class ChefForm {
             System.out.print("Choice: ");
             int choice = Integer.parseInt(sc.nextLine());
             switch (choice) {
-                case 1: addChef();             break;
-                case 2: viewChefs();           break;
-                case 3: updateChefSpecialty(); break;
-                case 4: deleteChef();          break;
+                case 1: addChef(sc);             break;
+                case 2: viewChefs();             break;
+                case 3: updateChefSpecialty(sc); break;
+                case 4: deleteChef(sc);          break;
                 case 0: return;
                 default: System.out.println("Invalid choice.");
             }
         }
     }
 
-    public static void addChef() {
+    public static void addChef(Scanner sc) {
         System.out.print("Enter Name: ");      String name = sc.nextLine();
         System.out.print("Enter Specialty: "); String spec = sc.nextLine();
         System.out.print("Enter Bio: ");       String bio  = sc.nextLine();
@@ -64,8 +62,8 @@ public class ChefForm {
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
-    public static void updateChefSpecialty() {
-        System.out.print("Enter Chef ID to update: "); int id   = Integer.parseInt(sc.nextLine());
+    public static void updateChefSpecialty(Scanner sc) {
+        System.out.print("Enter Chef ID to update: "); int id      = Integer.parseInt(sc.nextLine());
         System.out.print("New Specialty: ");            String spec = sc.nextLine();
 
         String sql = "UPDATE Chef SET Specialty = ? WHERE ChefID = ?";
@@ -78,7 +76,7 @@ public class ChefForm {
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
-    public static void deleteChef() {
+    public static void deleteChef(Scanner sc) {
         System.out.print("Enter Chef ID to delete: "); int id = Integer.parseInt(sc.nextLine());
 
         String sql = "DELETE FROM Chef WHERE ChefID = ?";
@@ -89,5 +87,4 @@ public class ChefForm {
             System.out.println(rows > 0 ? "Chef deleted successfully." : "Chef not found.");
         } catch (SQLException e) { e.printStackTrace(); }
     }
-
 }
