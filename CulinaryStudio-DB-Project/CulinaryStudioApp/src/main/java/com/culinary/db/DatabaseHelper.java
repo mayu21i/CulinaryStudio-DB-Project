@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class DatabaseHelper {
 
-    private static final String SERVER = "DESKTOP-5QF1TBF\\MSSQLSERVER01";
+    private static final String SERVER = "DESKTOP-ODHV850\\SQLEXPRESS";
     private static final String DATABASE = "CulinaryStudioDB";
     private static final String URL = "jdbc:sqlserver://" + SERVER
             + ";databaseName=" + DATABASE
