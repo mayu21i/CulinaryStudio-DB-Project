@@ -28,9 +28,17 @@ public class Main {
                 case 4: StudentForm.menu(sc); break;
                 case 5: EnrollmentForm.menu(sc); break;
                 case 6: SupplierForm.menu(sc); break;
-                case 7: IngredientForm.menu(sc); break;
-                case 8: DeliveryForm.menu(sc); break;
-                case 9: BatchUsageForm.menu(sc); break;
+                case 7:
+                    new IngredientForm().setVisible(true);
+                    break;
+
+                case 8:
+                    new DeliveryForm().setVisible(true);
+                    break;
+
+                case 9:
+                    new BatchUsageForm().setVisible(true);
+                    break;
                 case 10: ReportsForm.reportsMenu(sc); break;
                 case 0: System.exit(0);
             }
