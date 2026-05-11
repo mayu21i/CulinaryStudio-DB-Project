@@ -4,3 +4,4 @@ out/
 *.class
 *.mdf
 *.ldf
+**/DatabaseHelper.java
