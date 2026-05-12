@@ -15,7 +15,7 @@ public class ReportsPanel extends JPanel {
         setLayout(new BorderLayout(16, 16));
         setBackground(ThemeHelper.BG_MAIN);
         setBorder(new EmptyBorder(24, 28, 24, 28));
-        add(ThemeHelper.makeTitle("📊  Reports"), BorderLayout.NORTH);
+        add(ThemeHelper.makeTitle("Reports"), BorderLayout.NORTH);
         add(buildButtons(), BorderLayout.CENTER);
         add(new JScrollPane(outputArea), BorderLayout.SOUTH);
     }

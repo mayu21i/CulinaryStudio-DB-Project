@@ -22,7 +22,7 @@ public class KitchenPanel extends JPanel {
         setBackground(ThemeHelper.BG_MAIN);
         setBorder(new EmptyBorder(24, 28, 24, 28));
 
-        add(ThemeHelper.makeTitle("🏠  Kitchen Management"), BorderLayout.NORTH);
+        add(ThemeHelper.makeTitle("Kitchen Management"), BorderLayout.NORTH);
         add(buildForm(), BorderLayout.CENTER);
         add(buildOutputSection(), BorderLayout.SOUTH);
     }

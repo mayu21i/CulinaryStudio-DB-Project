@@ -20,7 +20,7 @@ public class DeliveryPanel extends JPanel {
         setLayout(new BorderLayout(16, 16));
         setBackground(ThemeHelper.BG_MAIN);
         setBorder(new EmptyBorder(24, 28, 24, 28));
-        add(ThemeHelper.makeTitle("📦  Deliveries & Batches"), BorderLayout.NORTH);
+        add(ThemeHelper.makeTitle("Deliveries & Batches"), BorderLayout.NORTH);
         add(buildForm(), BorderLayout.CENTER);
         add(buildOutputSection(), BorderLayout.SOUTH);
     }
