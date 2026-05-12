@@ -23,7 +23,7 @@ public class IngredientForm extends JFrame {
 
         JButton btnAdd = new JButton("Add Ingredient");
         btnAdd.addActionListener(e -> {
-            String sql = "INSERT INTO Ingredients (IngredientName, Unit) VALUES (?, ?)";
+            String sql = "INSERT INTO Ingredient (Name, UnitOfMeasurement) VALUES (?, ?)";
             try (Connection conn = DatabaseHelper.getConnection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, txtName.getText());
@@ -44,7 +44,7 @@ public class IngredientForm extends JFrame {
 
         JButton btnDelete = new JButton("Delete Ingredient");
         btnDelete.addActionListener(e -> {
-            String sql = "DELETE FROM Ingredients WHERE IngredientID = ?";
+            String sql = "DELETE FROM Ingredient WHERE IngredientID = ?";
             try (Connection conn = DatabaseHelper.getConnection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, Integer.parseInt(txtDeleteID.getText()));
